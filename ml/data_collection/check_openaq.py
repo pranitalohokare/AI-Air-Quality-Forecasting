@@ -17,15 +17,21 @@ OUT = ML_DIR / "data" / "raw" / "openaq_availability.csv"
 
 def get(session, path, params=None):
     """GET one endpoint, waiting and retrying when rate limited or the server fails."""
-    for attempt in range(4):
-        r = session.get(f"{BASE}{path}", params=params, timeout=60)
-        if r.status_code == 429 or r.status_code >= 500:
-            time.sleep(15 * (attempt + 1))
-            continue
-        r.raise_for_status()
-        time.sleep(1.1)              # stay under the rate limit
-        return r.json()["results"]
-    raise RuntimeError(f"Gave up on {path} (HTTP {r.status_code})")
+    for attempt in range(5):
+        try:
+            r = session.get(f"{BASE}{path}", params=params, timeout=90)
+        except (requests.Timeout, requests.ConnectionError) as exc:
+            problem = type(exc).__name__
+        else:
+            if r.status_code not in (408, 429) and r.status_code < 500:
+                r.raise_for_status()
+                time.sleep(1.1)          # stay under the rate limit
+                return r.json()["results"]
+            problem = f"HTTP {r.status_code}"
+        wait = 15 * (attempt + 1)
+        print(f"  {problem}: retrying in {wait} s")
+        time.sleep(wait)
+    raise RuntimeError(f"Gave up on {path} ({problem})")
 
 
 def summarise_months(months):
