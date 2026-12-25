@@ -10,7 +10,7 @@ from dotenv import load_dotenv
 BASE = "https://api.openaq.org/v3"
 LAT, LON = 18.5204, 73.8567          # Pune city centre
 RADIUS_M = 25000                     # API maximum
-POLLUTANTS = {"pm25", "pm10", "no2", "so2", "co", "o3"}
+POLLUTANTS = {"pm25", "pm10", "no2", "so2", "co", "o3", "nh3"}
 ML_DIR = Path(__file__).resolve().parents[1]
 OUT = ML_DIR / "data" / "raw" / "openaq_availability.csv"
 

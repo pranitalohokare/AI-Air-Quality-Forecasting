@@ -1,4 +1,4 @@
-"""Download hourly OpenAQ data for stations with continuous history, then report completeness."""
+"""Download hourly OpenAQ data for all currently reporting stations, then report completeness."""
 import os
 
 import pandas as pd
@@ -13,11 +13,10 @@ REPORT = ML_DIR / "data" / "raw" / "openaq_completeness.csv"
 
 
 def select_sensors(avail):
-    """Sensors of stations whose PM2.5 starts 2025-02, is still current, and misses <= 2 months."""
-    pm = avail[avail["pollutant"] == "pm25"]
-    good = pm[(pm["first"] == "2025-02") & (pm["last"] == pm["last"].max())
-              & (pm["months_missing"] <= 2)]
-    return avail[avail["location_id"].isin(good["location_id"]) & (avail["first"] == "2025-02")]
+    """All sensors still reporting, at every station whose PM2.5 is still reporting."""
+    current = avail[avail["last"] == avail.loc[avail["pollutant"] == "pm25", "last"].max()]
+    stations = current.loc[current["pollutant"] == "pm25", "location_id"]
+    return current[current["location_id"].isin(stations)]
 
 
 def to_rows(results):
