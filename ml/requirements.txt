@@ -4,3 +4,5 @@ python-dotenv
 numpy
 scikit-learn>=1.4
 joblib
+xgboost
+matplotlib
