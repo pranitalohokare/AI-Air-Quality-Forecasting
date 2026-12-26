@@ -1,0 +1,56 @@
+{
+  "pollutant": "pm25",
+  "unit": "µg/m³",
+  "base_value": 37.06,
+  "prediction": 154.7,
+  "increasing": [
+    {
+      "feature": "pm25_mean24",
+      "label": "average PM2.5 over a recent 24-hour period",
+      "value": 148.15,
+      "contribution": 42.2,
+      "text": "The average PM2.5 over a recent 24-hour period (148.15 µg/m³) raised the PM2.5 forecast by 42.2 µg/m³."
+    },
+    {
+      "feature": "pm25_same_hour",
+      "label": "latest known PM2.5 at the same time of day",
+      "value": 170.0,
+      "contribution": 33.44,
+      "text": "The latest known PM2.5 at the same time of day (170 µg/m³) raised the PM2.5 forecast by 33.4 µg/m³."
+    },
+    {
+      "feature": "pm25_mean72",
+      "label": "average PM2.5 over a recent 72-hour period",
+      "value": 162.5,
+      "contribution": 14.48,
+      "text": "The average PM2.5 over a recent 72-hour period (162.5 µg/m³) raised the PM2.5 forecast by 14.5 µg/m³."
+    }
+  ],
+  "decreasing": [
+    {
+      "feature": "no2_mean24",
+      "label": "average NO2 over a recent 24-hour period",
+      "value": 89.44,
+      "contribution": -2.41,
+      "text": "The average NO2 over a recent 24-hour period (89.44 µg/m³) lowered the PM2.5 forecast by 2.4 µg/m³."
+    },
+    {
+      "feature": "o3_mean24",
+      "label": "average ozone over a recent 24-hour period",
+      "value": 23.85,
+      "contribution": -1.82,
+      "text": "The average ozone over a recent 24-hour period (23.85 µg/m³) lowered the PM2.5 forecast by 1.8 µg/m³."
+    },
+    {
+      "feature": "wind_sin",
+      "label": "forecast wind direction (east-west)",
+      "value": -0.45,
+      "contribution": -1.49,
+      "text": "The forecast wind direction (east-west) lowered the PM2.5 forecast by 1.5 µg/m³."
+    }
+  ],
+  "note": "This explains the model's prediction, not the physical cause of pollution.",
+  "location_id": 60658,
+  "lead_hours": 12,
+  "issue_time": "2026-12-23 12:00:00+00:00"
+}

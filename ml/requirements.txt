@@ -6,3 +6,4 @@ scikit-learn>=1.4
 joblib
 xgboost
 matplotlib
+shap
