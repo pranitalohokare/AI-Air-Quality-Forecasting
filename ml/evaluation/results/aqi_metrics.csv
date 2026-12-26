@@ -1,0 +1,7 @@
+day,method,n,aqi_mae,category_accuracy,within_one_category,poor_or_worse_hours,poor_hours_caught_pct,false_alarm_pct,main_pollutant_match
+1,persistence,19456,25.1,77.0,97.2,3840,71.0,26.4,83.1
+1,xgboost,19456,20.8,81.2,98.2,3840,70.5,20.9,85.5
+2,persistence,18660,36.5,67.6,95.6,3738,58.6,40.6,72.5
+2,xgboost,18660,32.0,71.0,97.6,3738,61.8,37.7,73.9
+3,persistence,18417,41.8,63.3,94.6,3896,50.3,45.4,68.4
+3,xgboost,18417,36.5,68.5,96.3,3896,54.3,42.6,70.0
