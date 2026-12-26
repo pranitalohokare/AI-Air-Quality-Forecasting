@@ -4,3 +4,5 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 data/processed/*
+models/**/*.joblib
+evaluation/results/predictions/
