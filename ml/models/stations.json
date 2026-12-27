@@ -1,0 +1,189 @@
+[
+  {
+    "location_id": 11609,
+    "name": "Mhada Colony, Pune - IITM",
+    "latitude": 18.57304,
+    "longitude": 73.927715,
+    "sensors": {
+      "co": 12236438,
+      "no2": 12236440,
+      "o3": 12236441,
+      "pm10": 12236442,
+      "pm25": 12236443
+    }
+  },
+  {
+    "location_id": 11610,
+    "name": "Transport Nagar-Nigdi, Pune - IITM",
+    "latitude": 18.664282,
+    "longitude": 73.763966,
+    "sensors": {
+      "co": 12236452,
+      "no2": 12236454,
+      "o3": 12236455,
+      "pm10": 12236456,
+      "pm25": 12236457
+    }
+  },
+  {
+    "location_id": 11613,
+    "name": "Revenue Colony-Shivajinagar, Pune - IITM",
+    "latitude": 18.530085,
+    "longitude": 73.849598,
+    "sensors": {
+      "co": 12236458,
+      "no2": 12236460,
+      "o3": 12236461,
+      "pm10": 12236462,
+      "pm25": 12236463,
+      "so2": 12236465
+    }
+  },
+  {
+    "location_id": 60658,
+    "name": "Hadapsar, Pune - IITM",
+    "latitude": 18.501793,
+    "longitude": 73.927532,
+    "sensors": {
+      "co": 12236444,
+      "no2": 12236446,
+      "o3": 12236447,
+      "pm10": 12236448,
+      "pm25": 12236449
+    }
+  },
+  {
+    "location_id": 3409331,
+    "name": "Bhosari, Pune - IITM",
+    "latitude": 18.640051,
+    "longitude": 73.848956,
+    "sensors": {
+      "co": 12304610,
+      "no2": 12304612,
+      "o3": 12304613,
+      "pm10": 12304614,
+      "pm25": 12304615
+    }
+  },
+  {
+    "location_id": 3409435,
+    "name": "Gavalinagar, Pimpri Chinchwad - MPCB",
+    "latitude": 18.63673,
+    "longitude": 73.82487,
+    "sensors": {
+      "co": 12237982,
+      "no2": 12237984,
+      "o3": 12237985,
+      "pm10": 12237986,
+      "pm25": 12237987,
+      "so2": 12237989
+    }
+  },
+  {
+    "location_id": 3409436,
+    "name": "Park Street Wakad, Pimpri Chinchwad - MPCB",
+    "latitude": 18.59051,
+    "longitude": 73.77946,
+    "sensors": {
+      "co": 12237991,
+      "no2": 12237993,
+      "o3": 12237994,
+      "pm10": 12237995,
+      "pm25": 12237996,
+      "so2": 12237998
+    }
+  },
+  {
+    "location_id": 3409437,
+    "name": "Thergaon, Pimpri Chinchwad - MPCB",
+    "latitude": 18.616318,
+    "longitude": 73.765797,
+    "sensors": {
+      "co": 12243012,
+      "no2": 12243014,
+      "o3": 12243015,
+      "pm10": 12243016,
+      "pm25": 12243017,
+      "so2": 12243019
+    }
+  },
+  {
+    "location_id": 3409438,
+    "name": "Katraj Dairy, Pune - MPCB",
+    "latitude": 18.45445,
+    "longitude": 73.854155,
+    "sensors": {
+      "co": 12248365,
+      "no2": 12248367,
+      "o3": 12248368,
+      "pm10": 12248369,
+      "pm25": 12248370,
+      "so2": 12248372
+    }
+  },
+  {
+    "location_id": 3409439,
+    "name": "Savitribai Phule Pune University, Pune - MPCB",
+    "latitude": 18.547056,
+    "longitude": 73.826908,
+    "sensors": {
+      "co": 12238000,
+      "no2": 12238002,
+      "o3": 12238003,
+      "pm10": 12238004,
+      "pm25": 12238005,
+      "so2": 12238007
+    }
+  },
+  {
+    "location_id": 3409523,
+    "name": "Bhumkar Nagar, Pune - IITM",
+    "latitude": 18.60577,
+    "longitude": 73.749976,
+    "sensors": {
+      "co": 12238671,
+      "no2": 12238673,
+      "o3": 12238674,
+      "pm10": 12238675,
+      "pm25": 12238676
+    }
+  },
+  {
+    "location_id": 3409526,
+    "name": "Panchawati_Pashan, Pune - IITM",
+    "latitude": 18.536457,
+    "longitude": 73.805454,
+    "sensors": {
+      "co": 12238688,
+      "no2": 12238690,
+      "o3": 12238691,
+      "pm10": 12238692,
+      "pm25": 12238693
+    }
+  },
+  {
+    "location_id": 3409528,
+    "name": "Savta Mali Nagar, Pimpri-Chinchwad - IITM",
+    "latitude": 18.614767,
+    "longitude": 73.799516,
+    "sensors": {
+      "co": 12238705,
+      "no2": 12238707,
+      "o3": 12238708,
+      "pm10": 12238709,
+      "pm25": 12238710
+    }
+  },
+  {
+    "location_id": 3410005,
+    "name": "Dhankawadi, Pune - IITM",
+    "latitude": 18.459883,
+    "longitude": 73.852193,
+    "sensors": {
+      "co": 12238729,
+      "no2": 12238731,
+      "pm10": 12238733,
+      "pm25": 12238734
+    }
+  }
+]
