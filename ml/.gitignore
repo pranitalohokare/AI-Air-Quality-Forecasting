@@ -7,3 +7,4 @@ data/processed/*
 models/**/*.joblib
 evaluation/results/predictions/
 models/xgboost/*day[123].json
+.ipynb_checkpoints/
