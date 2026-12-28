@@ -55,7 +55,7 @@ def station_features(g, target, block, rng):
     X["wind_sin"], X["wind_cos"] = np.sin(angle), np.cos(angle)
     local = when.tz_convert("Asia/Kolkata")
     X["hour"] = local.hour
-    X["day_of_week"] = local.dayofweek
+    X["day_of_week"] = local.day_of_week
     X["month"] = local.month
     # 0 winter, 1 summer, 2 monsoon, 3 post-monsoon
     X["season"] = local.month.map({12: 0, 1: 0, 2: 0, 3: 1, 4: 1, 5: 1,
