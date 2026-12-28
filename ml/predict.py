@@ -7,6 +7,7 @@ One-time setup on the ML laptop:   python -m predict --export-stations
 """
 import functools
 import json
+import logging
 import math
 import os
 import sys
@@ -177,7 +178,10 @@ def make_forecast(station, readings, weather, now, models, explain_hours=None):
         explanation = None
         main = result["main_pollutant"] if result else None
         if lead in explain_hours and main:
-            explanation = explain_row(*rows[main, lead], main)
+            try:
+                explanation = explain_row(*rows[main, lead], main)
+            except Exception as exc:    # a failed explanation must not lose the forecast
+                logging.warning("explanation failed: %s", exc)
         forecast.append({
             "time": (issue + pd.Timedelta(hours=lead)).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "aqi": result["aqi"] if result else None,
