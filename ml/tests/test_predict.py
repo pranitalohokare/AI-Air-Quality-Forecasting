@@ -38,6 +38,12 @@ class PredictTest(unittest.TestCase):
         index = pd.date_range("2026-03-09", periods=120, freq="h", tz="UTC")
         cls.weather = pd.DataFrame(20.0, index=index, columns=WEATHER_NAMES)
 
+    def setUp(self):
+        # tests must not call the live data.gov.in service
+        patcher = mock.patch.object(predict, "latest_reading", return_value=None)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def run_with(self, last_reading):
         return make_forecast(STATION, fake_readings(last_reading), self.weather, NOW, self.models)
 
@@ -92,6 +98,21 @@ class PredictTest(unittest.TestCase):
         self.assertEqual(result["last_data_at"], "2026-03-09T11:00:00Z")
         self.assertEqual(result["status"], "data_delayed")
         self.assertIsNotNone(result["forecast"][0]["aqi"])
+
+    def test_first_hour_with_aqi_is_explained(self):
+        real = predict.forecast_average
+
+        def first_two_empty(*args):
+            averages = real(*args).copy()
+            averages[:2] = np.nan
+            return averages
+
+        with mock.patch.object(predict, "forecast_average", side_effect=first_two_empty):
+            forecast = self.run_with("2026-03-10T09:00:00Z")["forecast"]
+        self.assertIsNone(forecast[0]["aqi"])
+        self.assertIsNone(forecast[0]["explanation"])
+        self.assertIsNotNone(forecast[2]["explanation"])
+        self.assertIsNone(forecast[3]["explanation"])
 
     def test_nearest_station(self):
         other = {**STATION, "name": "FAR", "latitude": 19.5}

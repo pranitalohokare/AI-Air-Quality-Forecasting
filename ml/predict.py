@@ -19,6 +19,7 @@ from dotenv import load_dotenv
 
 from data_collection.check_openaq import ML_DIR, OUT as AVAILABILITY, get
 from data_collection.download_openaq import select_sensors, to_rows
+from data_collection.official_reading import latest_reading
 from data_collection.regional_aqi import regional_aqi
 from evaluation.evaluate_aqi import FixedLead, load_model
 from explainability.shap_explain import explain_row
@@ -170,14 +171,17 @@ def make_forecast(station, readings, weather, now, models, explain_hours=None):
     wanted = list(range(skipped + 1, 73))
     if explain_hours is None:          # first, 24th, 48th and last returned hour
         explain_hours = [wanted[i] for i in (0, 23, 47, -1) if i < len(wanted)]
-    forecast = []
+    forecast, first_with_aqi = [], True
     for lead in wanted:
         values = {p: predicted[p][lead - 1] for p in POLLUTANTS}
         result = aqi_from({p: averages[p][lead - 1] if pd.notna(values[p]) else np.nan
                            for p in POLLUTANTS})
         explanation = None
         main = result["main_pollutant"] if result else None
-        if lead in explain_hours and main:
+        # the first hour that has an AQI is always explained, even if earlier hours are empty
+        explain_now = main and (lead in explain_hours or first_with_aqi)
+        first_with_aqi = first_with_aqi and not main
+        if explain_now:
             try:
                 explanation = explain_row(*rows[main, lead], main)
             except Exception as exc:    # a failed explanation must not lose the forecast
@@ -218,6 +222,7 @@ def get_forecast(latitude, longitude, as_of=None):
     """
     station, km = nearest_station(latitude, longitude, load_stations())
     result = station_forecast(station, as_of) if km <= NEARBY_KM else None
+    observed = result.get("latest_observed") if result else None
     if result is None:
         result = {**regional_aqi(latitude, longitude), "status": "ok"}
     elif result["status"] == "insufficient_data":
@@ -228,6 +233,9 @@ def get_forecast(latitude, longitude, as_of=None):
             # keep the empty station result instead of crashing
             result["regional_error"] = type(exc).__name__
     result["nearest_station"] = {"name": station["name"], "distance_km": round(km, 1)}
+    # a station's reading is not shown as local to someone far from it
+    result["latest_reading"] = (latest_reading(station, observed, as_of)
+                                if km <= NEARBY_KM else None)
     return result
 
 
